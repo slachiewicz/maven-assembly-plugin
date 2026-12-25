@@ -220,6 +220,7 @@ public class DefaultDependencyResolver implements DependencyResolver {
         // a graph that disagrees with the resolved compile/runtime classpath.
         List<Dependency> dependencies = project.getDependencies().stream()
                 .map(d -> RepositoryUtils.toDependency(d, repositorySession.getArtifactTypeRegistry()))
+                .filter(d -> Artifact.SCOPE_TEST.equals(scope) || !Artifact.SCOPE_TEST.equals(d.getScope()))
                 .collect(Collectors.toList());
 
         List<Dependency> managedDependencies = Optional.ofNullable(project.getDependencyManagement())
