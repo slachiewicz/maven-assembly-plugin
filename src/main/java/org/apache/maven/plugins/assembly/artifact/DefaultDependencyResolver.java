@@ -219,7 +219,8 @@ public class DefaultDependencyResolver implements DependencyResolver {
         // get project dependencies filtered by requested scope
         List<Dependency> dependencies = project.getDependencies().stream()
                 .map(d -> RepositoryUtils.toDependency(d, repositorySession.getArtifactTypeRegistry()))
-                .filter(d -> scoopeDependencyFilter.accept(new DefaultDependencyNode(d), null))
+                .filter(d -> Artifact.SCOPE_PROVIDED.equals(d.getScope())
+                        || scoopeDependencyFilter.accept(new DefaultDependencyNode(d), null))
                 .collect(Collectors.toList());
 
         List<Dependency> managedDependencies = Optional.ofNullable(project.getDependencyManagement())
